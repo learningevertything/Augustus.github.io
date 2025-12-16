@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XXX - 运筹优化算法工程师 | 运营效率专家</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 谷歌字体：Inter（专业简约） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF', // 主色调：科技蓝（专业、理性）
+                        secondary: '#36CFC9', // 辅助色：青蓝（效率、创新）
+                        dark: '#1D2129', // 深色文本
+                        light: '#F2F3F5', // 浅灰背景
+                        muted: '#86909C' // 次要文本
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                        'card-hover': '0 8px 30px rgba(0, 0, 0, 0.12)',
+                    }
+                },
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .section-padding {
+                @apply py-16 md:py-24;
+            }
+            .card-transition {
+                @apply transition-all duration-300 ease-in-out;
+            }
+            .gradient-bg {
+                @apply bg-gradient-to-br from-primary/5 to-secondary/5;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-inter text-dark bg-white antialiased">
+    <!-- 导航栏（固定+滚动渐变） -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 card-transition bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- 品牌/姓名 -->
+                <a href="#hero" class="flex items-center gap-2">
+                    <span class="text-primary text-2xl font-bold">XXX</span>
+                    <span class="hidden md:inline-block text-muted text-sm">运筹优化 · 运营效率</span>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-dark hover:text-primary card-transition text-sm font-medium">关于我</a>
+                    <a href="#skills" class="text-dark hover:text-primary card-transition text-sm font-medium">核心能力</a>
+                    <a href="#projects" class="text-dark hover:text-primary card-transition text-sm font-medium">项目案例</a>
+                    <a href="#insights" class="text-dark hover:text-primary card-transition text-sm font-medium">行业洞察</a>
+                    <a href="#contact" class="text-dark hover:text-primary card-transition text-sm font-medium">联系我</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-dark hover:text-primary card-transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-light">
+            <div class="container mx-auto px-4 py-4 flex flex-col gap-4">
+                <a href="#about" class="py-2 text-dark hover:text-primary card-transition text-sm font-medium">关于我</a>
+                <a href="#skills" class="py-2 text-dark hover:text-primary card-transition text-sm font-medium">核心能力</a>
+                <a href="#projects" class="py-2 text-dark hover:text-primary card-transition text-sm font-medium">项目案例</a>
+                <a href="#insights" class="py-2 text-dark hover:text-primary card-transition text-sm font-medium">行业洞察</a>
+                <a href="#contact" class="py-2 text-dark hover:text-primary card-transition text-sm font-medium">联系我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区（Hero） -->
+    <section id="hero" class="pt-32 pb-20 md:pt-40 md:pb-28 gradient-bg">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight mb-6">
+                    运筹优化算法驱动<span class="text-primary">运营效率</span>最大化
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-muted leading-relaxed mb-8 max-w-3xl mx-auto text-balance">
+                    专注于供应链、生产调度、资源配置等场景的运筹优化算法研发，通过数学建模与智能算法，为企业降低运营成本、提升资源利用率、优化决策效率。
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#projects" class="px-8 py-3 bg-primary text-white rounded-lg font-medium card-transition hover:bg-primary/90 hover:shadow-lg">
+                        查看项目案例
+                    </a>
+                    <a href="#contact" class="px-8 py-3 border border-primary text-primary rounded-lg font-medium card-transition hover:bg-primary/5">
+                        咨询合作
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="section-padding">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-10 items-center">
+                    <!-- 头像/形象区 -->
+                    <div class="md:w-1/3 flex justify-center">
+                        <div class="relative w-64 h-64 md:w-72 md:h-72 rounded-xl overflow-hidden shadow-card">
+                            <img src="https://picsum.photos/id/1005/600/600" alt="个人形象" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-dark/70 to-transparent p-4">
+                                <span class="text-white font-medium">高级运筹优化算法工程师</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 个人简介 -->
+                    <div class="md:w-2/3">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-6 inline-block border-b-2 border-primary pb-2">
+                            关于我
+                        </h2>
+                        <div class="space-y-4 text-muted leading-relaxed">
+                            <p>
+                                10年+运筹优化算法研发与落地经验，先后任职于头部制造企业、物流科技公司，主导过多个千亿级营收企业的运营效率优化项目，擅长将复杂业务场景抽象为数学模型，结合整数规划、启发式算法、强化学习等技术解决实际问题。
+                            </p>
+                            <p>
+                                核心关注方向：供应链网络优化、生产计划调度、仓储布局与拣选路径优化、人力/设备资源配置、需求预测与库存优化，累计为企业降本增效超亿元。
+                            </p>
+                            <p>
+                                技术理念：<span class="text-dark font-medium">“算法的价值不在于复杂度，而在于能否解决实际业务问题、落地产生收益”</span>。
+                            </p>
+                        </div>
+                        
+                        <!-- 核心资质 -->
+                        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <div class="flex flex-col items-center gap-2">
+                                <i class="fa-solid fa-microchip text-primary text-2xl"></i>
+                                <span class="text-sm font-medium">10+年算法经验</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-primary text-2xl"></i>
+                                <span class="text-sm font-medium">50+落地项目</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <i class="fa-solid fa-sack-dollar text-primary text-2xl"></i>
+                                <span class="text-sm font-medium">亿级降本增效</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心能力 -->
+    <section id="skills" class="section-padding bg-light">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">核心能力</h2>
+                    <p class="text-muted max-w-2xl mx-auto">聚焦运营效率优化的全链路算法能力，覆盖建模、求解、落地全流程</p>
+                </div>
+                
+                <!-- 能力卡片网格 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 能力1：数学建模 -->
+                    <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-gears text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">业务场景数学建模</h3>
+                        <ul class="space-y-2 text-muted text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>线性规划（LP）/整数规划（IP）建模</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>混合整数规划（MIP）/二次规划（QP）</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>约束满足问题（CSP）建模</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>复杂业务规则抽象与量化</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 能力2：算法研发 -->
+                    <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-brain text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">优化算法研发</h3>
+                        <ul class="space-y-2 text-muted text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>精确算法：分支定界、割平面法</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>启发式算法：遗传、模拟退火、禁忌搜索</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>强化学习/深度学习优化</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>大规模问题分布式求解</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 能力3：求解器应用 -->
+                    <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-calculator text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">商用求解器应用</h3>
+                        <ul class="space-y-2 text-muted text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>Gurobi / CPLEX / SCIP 调优</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>开源求解器：OR-Tools / PuLP</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>求解器参数优化与性能调优</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>大规模问题分解求解</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 能力4：行业落地 -->
+                    <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-industry text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">行业场景落地</h3>
+                        <ul class="space-y-2 text-muted text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>供应链：网络规划、路径优化</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>生产：排产调度、产能优化</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>仓储：库位优化、拣选路径</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>人力：排班优化、资源配置</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 能力5：数据驱动 -->
+                    <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-database text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">数据驱动决策</h3>
+                        <ul class="space-y-2 text-muted text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>需求预测与异常检测</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>库存优化与安全库存设置</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>算法效果量化与复盘</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>A/B测试与迭代优化</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 能力6：工程化落地 -->
+                    <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-code text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">算法工程化</h3>
+                        <ul class="space-y-2 text-muted text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>算法接口化/服务化部署</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>高性能计算与并行优化</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>算法监控与异常告警</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-secondary mt-1"></i>
+                                <span>可视化决策支持系统</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 技术栈标签 -->
+                <div class="mt-12">
+                    <h3 class="text-lg font-semibold mb-4 text-center">核心技术栈</h3>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">Python</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">Gurobi</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">CPLEX</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">OR-Tools</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">PuLP</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">NumPy/Pandas</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">TensorFlow/PyTorch</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">FastAPI</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">Docker</span>
+                        <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm card-transition hover:shadow-md">Spark</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目案例 -->
+    <section id="projects" class="section-padding">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">项目案例</h2>
+                <p class="text-muted max-w-2xl mx-auto">聚焦运营效率优化的实战项目，以算法驱动业务价值提升</p>
+            </div>
+            
+            <!-- 项目列表 -->
+            <div class="max-w-5xl mx-auto space-y-10">
+                <!-- 项目1：生产排程优化 -->
+                <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover overflow-hidden">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-2/5">
+                            <img src="https://picsum.photos/id/1047/800/600" alt="生产排程优化" class="w-full h-full object-cover">
+                        </div>
+                        <div class="lg:w-3/5 p-6 md:p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full font-medium">生产制造</span>
+                                <span class="px-3 py-1 bg-secondary/10 text-secondary text-xs rounded-full font-medium">降本30%</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">大型制造企业生产排程优化</h3>
+                            <p class="text-muted mb-4 leading-relaxed">
+                                为某汽车零部件制造企业解决多产线、多订单、多约束下的生产排程问题，传统人工排程效率低、交付延迟率高（15%）、产能利用率不足（70%）。
+                            </p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">建模：构建混合整数规划（MIP）模型，覆盖产能、工艺、交期、库存等10+约束</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">算法：结合启发式算法+Gurobi求解，支持1000+订单的分钟级排程</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">落地：部署排程决策系统，替代人工排程，支持动态插单/改单</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-sm">
+                                <span class="text-dark font-medium">核心成果：</span>
+                                <span class="text-muted">交付延迟率降至3%以下</span>
+                                <span class="text-muted">产能利用率提升至85%</span>
+                                <span class="text-muted">生产总成本降低30%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目2：物流路径优化 -->
+                <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover overflow-hidden">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-2/5">
+                            <img src="https://picsum.photos/id/1039/800/600" alt="物流路径优化" class="w-full h-full object-cover">
+                        </div>
+                        <div class="lg:w-3/5 p-6 md:p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full font-medium">物流供应链</span>
+                                <span class="px-3 py-1 bg-secondary/10 text-secondary text-xs rounded-full font-medium">提效25%</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">城配物流路径与装载优化</h3>
+                            <p class="text-muted mb-4 leading-relaxed">
+                                为某生鲜电商解决城配最后一公里配送问题，面临配送点多（日均500+）、车型多、时效要求高、装载率低等痛点。
+                            </p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">建模：融合VRP（车辆路径问题）+ CLP（装载优化），考虑时效、载重、体积、道路限行等约束</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">算法：改进遗传算法+局部搜索，支持动态路径重规划</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">落地：与TMS系统集成，自动生成配送路径与装载方案</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-sm">
+                                <span class="text-dark font-medium">核心成果：</span>
+                                <span class="text-muted">单趟配送里程减少20%</span>
+                                <span class="text-muted">装载率提升至90%</span>
+                                <span class="text-muted">配送效率提升25%</span>
+                                <span class="text-muted">单日配送成本降低18%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目3：仓储拣选与库位优化 -->
+                <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover overflow-hidden">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-2/5">
+                            <img src="https://picsum.photos/id/1048/800/600" alt="仓储优化" class="w-full h-full object-cover">
+                        </div>
+                        <div class="lg:w-3/5 p-6 md:p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full font-medium">仓储管理</span>
+                                <span class="px-3 py-1 bg-secondary/10 text-secondary text-xs rounded-full font-medium">提效40%</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">电商仓储库位布局与拣选路径优化</h3>
+                            <p class="text-muted mb-4 leading-relaxed">
+                                为某综合电商仓库解决拣选效率低、路径长、库位利用率低的问题，传统拣选人均单日处理订单量不足800单，拣选路径重复率高。
+                            </p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">建模：基于ABC分类的库位优化模型，结合最短路径算法（Dijkstra/A*）</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">算法：订单波次合并+分区拣选+路径优化，减少重复行走</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fa-solid fa-cogs text-primary mt-1"></i>
+                                    <span class="text-sm">落地：与WMS系统集成，自动生成最优拣选路径与库位推荐</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-sm">
+                                <span class="text-dark font-medium">核心成果：</span>
+                                <span class="text-muted">拣选路径缩短40%</span>
+                                <span class="text-muted">人均单日处理订单提升至1200+</span>
+                                <span class="text-muted">库位利用率提升25%</span>
+                                <span class="text-muted">拣选错误率降至0.1%以下</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行业洞察 -->
+    <section id="insights" class="section-padding bg-light">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">行业洞察</h2>
+                <p class="text-muted max-w-2xl mx-auto">分享运筹优化在运营效率领域的应用思考与趋势分析</p>
+            </div>
+            
+            <!-- 洞察文章列表 -->
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 文章1 -->
+                <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                    <span class="text-xs text-muted mb-3 block">2024-08-15</span>
+                    <h3 class="text-lg font-semibold mb-3 card-transition hover:text-primary">
+                        运筹优化算法落地的三大核心挑战与解决方案
+                    </h3>
+                    <p class="text-muted text-sm mb-4 line-clamp-3">
+                        很多企业投入大量资源研发运筹优化算法，但最终落地效果不佳，核心问题集中在“模型与业务脱节”“求解效率低”“业务方接受度低”三个方面...
+                    </p>
+                    <a href="#" class="text-primary text-sm font-medium flex items-center gap-1 card-transition hover:gap-2">
+                        阅读全文 <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+                
+                <!-- 文章2 -->
+                <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                    <span class="text-xs text-muted mb-3 block">2024-07-20</span>
+                    <h3 class="text-lg font-semibold mb-3 card-transition hover:text-primary">
+                        从“算法最优”到“业务可行”：运营优化的核心思维转变
+                    </h3>
+                    <p class="text-muted text-sm mb-4 line-clamp-3">
+                        运筹优化工程师常陷入“追求算法复杂度和理论最优解”的误区，而实际业务中，“可落地、可解释、可调整”的次优解往往更有价值...
+                    </p>
+                    <a href="#" class="text-primary text-sm font-medium flex items-center gap-1 card-transition hover:gap-2">
+                        阅读全文 <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+                
+                <!-- 文章3 -->
+                <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                    <span class="text-xs text-muted mb-3 block">2024-06-10</span>
+                    <h3 class="text-lg font-semibold mb-3 card-transition hover:text-primary">
+                        大模型与运筹优化结合：运营效率提升的新范式
+                    </h3>
+                    <p class="text-muted text-sm mb-4 line-clamp-3">
+                        大模型在运筹优化中的应用不再局限于“数据预处理”，而是向“自动建模”“约束提取”“算法调优”“结果解释”全链路渗透...
+                    </p>
+                    <a href="#" class="text-primary text-sm font-medium flex items-center gap-1 card-transition hover:gap-2">
+                        阅读全文 <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+                
+                <!-- 文章4 -->
+                <div class="bg-white rounded-xl shadow-card card-transition hover:shadow-card-hover p-6">
+                    <span class="text-xs text-muted mb-3 block">2024-05-05</span>
+                    <h3 class="text-lg font-semibold mb-3 card-transition hover:text-primary">
+                        中小制造企业运营优化的轻量化落地路径
+                    </h3>
+                    <p class="text-muted text-sm mb-4 line-clamp-3">
+                        中小制造企业往往缺乏大型企业的技术和数据基础，无法直接套用复杂的运筹优化方案，轻量化、低成本、快速见效的落地路径更适合...
+                    </p>
+                    <a href="#" class="text-primary text-sm font-medium flex items-center gap-1 card-transition hover:gap-2">
+                        阅读全文 <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="section-padding">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">联系我</h2>
+                    <p class="text-muted max-w-2xl mx-auto">欢迎交流运筹优化算法、运营效率提升相关的合作与咨询</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-8 md:p-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- 联系方式 -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-6">联系方式</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-envelope text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-muted">邮箱</p>
+                                        <p class="font-medium">xxx@example.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-phone text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-muted">电话</p>
+                                        <p class="font-medium">138-XXXX-XXXX</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-location-dot text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-muted">所在城市</p>
+                                        <p class="font-medium">上海市</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-linkedin text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-muted">LinkedIn</p>
+                                        <p class="font-medium">linkedin.com/in/xxx</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 社交图标 -->
+                            <div class="mt-8 flex gap-4">
+                                <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary card-transition hover:bg-primary hover:text-white">
+                                    <i class="fa-solid fa-github"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary card-transition hover:bg-primary hover:text-white">
+                                    <i class="fa-solid fa-weixin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary card-transition hover:bg-primary hover:text-white">
+                                    <i class="fa-solid fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- 联系表单 -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-6">发送消息</h3>
+                            <form class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" for="name">姓名</label>
+                                    <input type="text" id="name" class="w-full px-4 py-2 border border-light rounded-lg focus:outline-none focus:border-primary card-transition" placeholder="请输入您的姓名">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" for="email">邮箱</label>
+                                    <input type="email" id="email" class="w-full px-4 py-2 border border-light rounded-lg focus:outline-none focus:border-primary card-transition" placeholder="请输入您的邮箱">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" for="message">留言内容</label>
+                                    <textarea id="message" rows="4" class="w-full px-4 py-2 border border-light rounded-lg focus:outline-none focus:border-primary card-transition" placeholder="请输入您想咨询的内容"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full px-6 py-3 bg-primary text-white rounded-lg font-medium card-transition hover:bg-primary/90 hover:shadow-lg">
+                                    发送消息
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                    <div class="mb-6 md:mb-0">
+                        <span class="text-2xl font-bold">XXX</span>
+                        <p class="text-muted text-sm mt-2">运筹优化算法 · 运营效率专家</p>
+                    </div>
+                    
+                    <div class="flex gap-6">
+                        <a href="#about" class="text-muted hover:text-white card-transition text-sm">关于我</a>
+                        <a href="#skills" class="text-muted hover:text-white card-transition text-sm">核心能力</a>
+                        <a href="#projects" class="text-muted hover:text-white card-transition text-sm">项目案例</a>
+                        <a href="#insights" class="text-muted hover:text-white card-transition text-sm">行业洞察</a>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-8 text-center text-muted text-sm">
+                    <p>© 2024 XXX. All rights reserved.</p>
+                    <p class="mt-2">专注于运筹优化算法驱动运营效率最大化</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // 切换图标
+            const icon = menuToggle.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // 避开导航栏
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = menuToggle.querySelector('i');
+                        icon.classList.remove('fa-xmark');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+        
+        // 表单提交
+        const contactForm = document.querySelector('#contact form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // 模拟提交成功
+            alert('消息发送成功！我会尽快回复您。');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
